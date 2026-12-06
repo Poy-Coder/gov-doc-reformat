@@ -1,28 +1,21 @@
-# 启用 CI
+# CI
 
-`tests.yml` 是 GitHub Actions 配置。放在这里是因为首次推送时 token 没有 `workflow` 权限。
+`tests.yml` 曾放在这里，因为首次推送时 token 没有 `workflow` 权限，无法直接写
+`.github/workflows/`。现已启用，正式配置在 [`.github/workflows/tests.yml`](../../.github/workflows/tests.yml)。
 
-启用方式（二选一）：
+跑什么：
 
-1. 授权后启用（推荐）
+- 语法检查：`python -m compileall -q scripts tests`
+- 单元测试：`python -m unittest discover -s tests -v`
+- 矩阵：Python 3.10 与 3.12（`fail-fast: false`，一个版本失败不取消另一个）
 
-   ```bash
-   gh auth refresh -s workflow
-   ```
-
-   然后把 `tests.yml` 移回 `.github/workflows/` 并推送：
-
-   ```bash
-   mkdir -p .github/workflows
-   git mv docs/ci/tests.yml .github/workflows/tests.yml
-   git commit -m "启用 CI"
-   git push
-   ```
-
-2. 在 GitHub 网页上手动创建 `.github/workflows/tests.yml`，内容照抄本文件。
-
-未启用前，本地测试照常可用：
+本地复现：
 
 ```bash
+pip install -r requirements.txt
+python -m compileall -q scripts tests
 python -m unittest discover -s tests -v
 ```
+
+这个目录保留是为了记住「token 缺 `workflow` 权限」这个坑：新建仓库后如果 `gh repo create` 或
+`git push` 报 `refusing to allow … workflow`，先跑 `gh auth refresh -s workflow`，再推 workflow 文件。
