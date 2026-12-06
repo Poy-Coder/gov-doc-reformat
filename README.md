@@ -2,6 +2,7 @@
 
 
 [![tests](https://github.com/Poy-Coder/gov-doc-reformat/actions/workflows/tests.yml/badge.svg)](https://github.com/Poy-Coder/gov-doc-reformat/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 把**已有**的 `.docx` 按《党政机关公文格式》（GB/T 9704）重排——**只改格式，不改文字**。
 
 不是公文写作工具，也不是 PDF 转换工具。它解决一件事：别人发来的稿子格式乱七八糟，你想快速套成机关公文的样子，又怕内容被改动。
