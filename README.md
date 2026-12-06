@@ -1,6 +1,5 @@
 # gov-doc-reformat
 
-
 [![tests](https://github.com/Poy-Coder/gov-doc-reformat/actions/workflows/tests.yml/badge.svg)](https://github.com/Poy-Coder/gov-doc-reformat/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 把**已有**的 `.docx` 按《党政机关公文格式》（GB/T 9704）重排——**只改格式，不改文字**。
@@ -173,3 +172,4 @@ CI 配置已备好（`docs/ci/tests.yml`，Python 3.10 / 3.12 矩阵），启用
 ## License
 
 MIT（代码）。字体不随仓库分发。
+
