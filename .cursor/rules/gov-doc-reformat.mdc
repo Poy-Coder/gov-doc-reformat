@@ -1,0 +1,14 @@
+---
+description: 给现有 .docx 按 GB/T 9704 重排（只改格式不改文字）
+globs: ["**/*.docx"]
+alwaysApply: false
+---
+
+当用户要求给现有 Word 文档“排版 / 重排 / 按公文格式整理”，且明确不改内容时：
+
+1. 运行 `python scripts/reformat.py <输入.docx> [-o <输出.docx>] [--fix <fixes.json>] [--roles "..."]`
+2. 检查 stdout 的 `text_unchanged` 必须为 `true`，否则停止并报告
+3. 把 `*-排版.docx` 与 `*-排版.report.md` 一起交付
+4. 不要自行改写正文；错别字只按用户给出的替换对处理
+
+限制：表格/图片/文本框不重排；Word 自动编号识别不到；无层级标记的文档需补编号或用 `--roles`。
