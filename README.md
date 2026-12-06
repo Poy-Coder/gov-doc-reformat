@@ -157,7 +157,7 @@ python scripts/verify.py 输出-排版.docx --reference 原件.docx [--profile �
 python -m unittest discover -s tests -v
 ```
 
-CI 配置已备好（`docs/ci/tests.yml`，Python 3.10 / 3.12 矩阵），启用方式见 [`docs/ci/README.md`](docs/ci/README.md)。
+CI 在 GitHub Actions 上运行，覆盖 Python 3.10 / 3.12。
 
 ## 兼容性
 
